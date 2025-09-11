@@ -1,0 +1,6 @@
+{
+ "tasks": [
+   { "id": 1, "title": "Fix bug", "description": "Fix login issue", "status": "pending" },
+   { "id": 2, "title": "Write tests", "description": "Add unit tests", "status": "done" }
+ ]
+}
