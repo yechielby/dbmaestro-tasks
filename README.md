@@ -1,59 +1,36 @@
-# TasksApp
+# Tasks App
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.13.
+Simple task management system built with Angular, featuring a modern client-side UI and a mock data server (json-server). The app allows you to view, and add tasks with an intuitive and user-friendly.
 
-## Development server
+## Platform & Versions
 
-To start a local development server, run:
+- **Platform:** Web (Angular)
+- **Angular Version:** 19.2.x
 
-```bash
-ng serve
+## Quick Start
+
+### 1. Install dependencies
+
+```
+npm install
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+### 2. Run both frontend and mock server
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```
+npm run start:all
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+- The frontend will be available at: http://localhost:4200
+- The mock server (json-server) will run at: http://localhost:3000
 
-```bash
-ng generate --help
-```
+## Scripts
 
-## Building
+- `npm start` — Runs the Angular frontend only
+- `npm run server` — Runs the mock server only
+- `npm run start:all` — Runs both frontend and server together (concurrently)
 
-To build the project run:
+## Requirements
 
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Node.js 18+
+- npm

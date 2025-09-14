@@ -1,0 +1,32 @@
+@if(loading()) {
+  <div class="center">
+    <p class="loading">Loading tasks...</p>
+    <div class="spinner"></div>
+  </div>
+} @else if(error()) {
+  <p class="error">Error loading tasks: <span>{{ error() }}</span></p>
+} @else {
+  <div class="add-task">
+    <a [routerLink]="['/tasks', 'new']" class="add-task-button">Add New Task</a>
+  </div>
+  <div class="filter">
+    <input type="text" placeholder="Filter tasks..." [(ngModel)]="filter" />
+  </div>
+  <hr>
+  <div class="tasks">
+    @for(task of filteredTasks(); track task.id) {
+      <a [routerLink]="['/tasks', task.id]" title="View Details">
+        <div class="task-item">
+          <h3>Task {{ task.id }}: {{ task.title }}</h3>
+          <span class="status" [ngClass]="task.status.toLowerCase()">{{ task.status }}</span>
+        </div>
+      </a>
+    } @empty {
+      @if(filter().length > 0) {
+        <p>No tasks match your filter.</p>
+      } @else {
+      <p>No tasks available.</p>
+      }
+    }
+  </div>
+}

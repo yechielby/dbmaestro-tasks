@@ -1,0 +1,84 @@
+.task-details {
+	background: #fff;
+	border-radius: 12px;
+	box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+	padding: 2rem;
+	display: flex;
+	flex-direction: column;
+	gap: 1.5rem;
+
+  header {
+    border-bottom: 1px solid #eee;
+    margin-bottom: 1rem;
+
+    h2 {
+      font-size: 1.5rem;
+      color: #1976d2;
+      font-weight: bold;
+    }
+  }
+
+  .info {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "title"
+      "description"
+      "status";
+    @media (min-width: 768px) {
+      grid-template-columns: 1fr auto;
+      grid-template-areas:
+        "title status"
+        "description description"
+    }
+    .label {
+      font-weight: 600;
+      margin-inline-end: 0.5em;
+      color: #555;
+    }
+    .title{
+       grid-area: title;
+    }
+    .description {
+      grid-area: description;
+    }
+    .status {
+      grid-area: status;
+      .done {
+        color: #28a745;
+        font-weight: bold;
+      }
+      .pending {
+        color: #ffc107;
+        font-weight: bold;
+      }
+    }
+  }
+
+  footer {
+    margin-top: 1.5rem;
+    .back-link {
+      display: inline-block;
+      color: #1976d2;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+
+      &:hover {
+        color: #0d47a1;
+        text-decoration: underline;
+      }
+    }
+  }
+
+}
+
+
+
+
+
+
+
+
+

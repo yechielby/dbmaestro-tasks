@@ -1,0 +1,51 @@
+<div class="card">
+    <header>
+      <h2>Create a New Task</h2>
+    </header>
+    <section>
+      <form [formGroup]="taskForm" (ngSubmit)="onSubmit()">
+        <div class="title">
+          <label for="title">Title:</label>
+          <input id="title" formControlName="title" />
+          @if(taskForm.controls.title.pending) {
+            <div class="spinner" title="Checking title validity..."></div>
+          }
+          @if(taskForm.controls.title.invalid && (taskForm.controls.title.dirty || taskForm.controls.title.touched)) {
+            <div class="error-messages">
+              @if (taskForm.controls.title.errors?.['required']) {
+                <small>*Title is required.</small>
+              }
+              @if (taskForm.controls.title.errors?.['minlength']) {
+                <small>*Title must be at least 3 characters long.</small>
+              }
+              @if (taskForm.controls.title.errors?.['forbiddenTitle']) {
+                <small>*This title is not allowed.</small>
+              }
+            </div>
+          }
+        </div>
+        <div>
+          <label for="description">Description:</label>
+          <textarea id="description" formControlName="description"></textarea>
+        </div>
+        <div>
+          <label for="status">Status:</label>
+          <select id="status" formControlName="status">
+            <option value="pending">Pending</option>
+            <option value="done">Done</option>
+          </select>
+        </div>
+        <div class="form-actions">
+          <button class="submit" type="submit" [disabled]="taskForm.invalid || taskForm.pending || submitted()">
+            @if(submitted()) {
+              <span class="spinner" title="Submitting..."></span> Creating...
+            } @else {
+              Create Task
+            }
+          </button>
+          <button class="reset" type="reset" (click)="taskForm.reset()" [disabled]="submitted()">Reset</button>
+          <button class="cancel" type="button" (click)="onCancel()" [disabled]="submitted()">Cancel</button>
+        </div>
+      </form>
+    </section>
+</div>

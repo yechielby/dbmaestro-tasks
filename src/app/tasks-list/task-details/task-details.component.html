@@ -1,0 +1,31 @@
+@if(loading()) {
+  <div class="center">
+    <p class="loading">Loading task...</p>
+    <div class="spinner"></div>
+  </div>
+} @else if(error()) {
+  <p class="error">Error loading task: <span>{{ error() }}</span></p>
+} @else {
+  <div class="task-details">
+    <header>
+      <h2>Task #{{ task()?.id }}</h2>
+    </header>
+    <section class="info">
+      <div class="title">
+        <span class="label">Title:</span>
+        <span>{{ task()?.title }}</span>
+      </div>
+      <div class="description">
+        <span class="label">Description:</span>
+        <span>{{ task()?.description }}</span>
+      </div>
+      <div class="status">
+        <span class="label">Status:</span>
+        <span [ngClass]="task()?.status">{{ task()?.status === 'done' ? 'Done' : 'Pending' }}</span>
+      </div>
+    </section>
+    <footer>
+      <a [routerLink]="['/tasks']" class="back-link">Back to tasks list</a>
+    </footer>
+  </div>
+}

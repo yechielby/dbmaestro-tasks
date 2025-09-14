@@ -1,6 +1,22 @@
 {
- "tasks": [
-   { "id": 1, "title": "Fix bug", "description": "Fix login issue", "status": "pending" },
-   { "id": 2, "title": "Write tests", "description": "Add unit tests", "status": "done" }
- ]
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Fix bug",
+      "description": "Fix login issue",
+      "status": "pending"
+    },
+    {
+      "id": 2,
+      "title": "Write tests",
+      "description": "Add unit tests",
+      "status": "done"
+    },
+    {
+      "title": "write E2E Testing",
+      "description": "Write a Playwright test",
+      "status": "pending",
+      "id": 3
+    }
+  ]
 }
